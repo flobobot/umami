@@ -3,3 +3,10 @@ included_files = ["node_modules/.geo/**"]
 
 [[plugins]]
 package = "@netlify/plugin-nextjs"
+
+# Previews share the live database, so only production deploys may migrate it.
+[context.deploy-preview.environment]
+SKIP_DB_MIGRATION = "1"
+
+[context.branch-deploy.environment]
+SKIP_DB_MIGRATION = "1"
